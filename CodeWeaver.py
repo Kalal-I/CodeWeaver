@@ -8,8 +8,13 @@ from PIL import Image, ImageTk
 import threading
 import tkinter as tk
 import ast
+from pathlib import Path
 
 import time
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECTS_FILE = PROJECT_ROOT / "Projects.txt"
+ASSETS_DIR = PROJECT_ROOT
 clear_tab_button=0
 buttons_list=[]
 coding_buttons=[]
@@ -861,9 +866,8 @@ def save_to_file():
     entry.pack(pady=5)
     def submit():
         text=entry.get()
-        fh=open(r"D:\ImportantDocs\projects\Python\Package_sem2\Projects.txt","a")
-        fh.write(text+"-"+str(to_do_list)+"-"+str(image_list)+'\n')
-        fh.close()
+        with PROJECTS_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(text+"-"+str(to_do_list)+"-"+str(image_list)+'\n')
         popup.destroy()
     CTkButton(popup, text="Submit", command=submit).pack(pady=5)
 def read_from_file():
@@ -877,7 +881,9 @@ def read_from_file():
     CTkLabel(popup, text="Choose project:").pack(pady=5)
     popup.attributes('-topmost', True)
     
-    fh=open(r"D:\ImportantDocs\projects\Python\Package_sem2\Projects.txt","r")
+    if not PROJECTS_FILE.exists():
+        PROJECTS_FILE.touch()
+    fh=PROJECTS_FILE.open("r", encoding="utf-8")
     lines=fh.readlines()
     print(lines)
     def on_select(choice):
@@ -904,7 +910,7 @@ def read_from_file():
                     imglst="".join(imglst)
                     
                     imglst=imglst.split(',')
-                    image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),r"C:\Users\kalal\OneDrive\Pictures\\"+i[0]+".png",canvas)
+                    image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),str(ASSETS_DIR / (i[0]+".png")),canvas)
     
                 #read from image list also
         dissect_list(to_do_list)
@@ -951,7 +957,7 @@ def add_image():
         imglst="".join(imglst)
         
         imglst=imglst.split(',')
-        image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),r"C:\Users\kalal\OneDrive\Pictures\\"+dropdown.get()+".png",canvas)
+        image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),str(ASSETS_DIR / (dropdown.get()+".png")),canvas)
         popup.destroy()
         
         addTab()
@@ -1209,7 +1215,7 @@ def stop(lst):
         imglst="".join(imglst)
         
         imglst=imglst.split(',')
-        image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),r"C:\Users\kalal\OneDrive\Pictures\\"+i[0]+".png",canvas)
+        image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),str(ASSETS_DIR / (i[0]+".png")),canvas)
         
     
 
@@ -1238,7 +1244,7 @@ def start(lst,searching):
         imglst="".join(imglst)
         
         imglst=imglst.split(',')
-        image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),r"C:\Users\kalal\OneDrive\Pictures\\"+i[0]+".png",canvas)
+        image1=image_class(int(sizelst[0]),int(sizelst[1]),int(imglst[0]),int(imglst[1]),str(ASSETS_DIR / (i[0]+".png")),canvas)
         lst.append(image1)
     
     for i in lst:
