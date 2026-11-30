@@ -4,8 +4,6 @@ CodeWeaver is a visual, Scratch-style programming application for Python. It let
 users place and control image-based objects using a block-like interface instead
 of manually writing movement and collision logic.
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
-![GUI](https://img.shields.io/badge/GUI-CustomTkinter%20%2B%20Tkinter-green)
 
 ## Features
 
